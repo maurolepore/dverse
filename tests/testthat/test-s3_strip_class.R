@@ -3,7 +3,7 @@ test_that("no longer fails with objects starting with dot", {
 })
 
 test_that("no longer fails with dplyr::all.equal.tbl_df", {
-  expect_type(s3_strip_class(c("all.equal.tbl_df")), "character")
+  expect_type(s3_strip_class("all.equal.tbl_df"), "character")
 })
 
 test_that("fails with informative message", {

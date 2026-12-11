@@ -7,7 +7,7 @@ test_that("errors if the package does not exist", {
 })
 
 test_that("yields the expected tbl", {
-  out <- document_universe(c("datasets"))
+  out <- document_universe("datasets")
 
   expect_s3_class(out, "tbl")
 
