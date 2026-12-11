@@ -15,7 +15,7 @@ test_that("yields the expected tbl", {
   expect_named(out, cols)
 
   are_type <- unlist(unique(lapply(out, typeof)))
-  expect_equal(are_type, "character")
+  expect_identical(are_type, "character")
 })
 
 test_that("works with multiple packages", {
@@ -108,7 +108,7 @@ test_that("a r-universe template yields the expected vignette topic", {
 
   expected <- "https://tidyverse.r-universe.dev/articles/tibble/extending.html"
   expected <- "https://tidyverse.r-universe.dev/articles/tibble/extending.html"
-  expect_equal(url, expected)
+  expect_identical(url, expected)
 })
 
 test_that("with url_template longer than 2 yields an error", {

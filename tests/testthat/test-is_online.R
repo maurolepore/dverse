@@ -30,5 +30,5 @@ test_that("works with href and bare url", {
     "<a href=https://example.com/bad>bad</a>",
     "bad"
   )
-  expect_equal(is_online(url), c(TRUE, TRUE, FALSE, FALSE))
+  expect_identical(is_online(url), c(TRUE, TRUE, FALSE, FALSE))
 })
