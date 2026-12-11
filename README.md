@@ -108,3 +108,9 @@ knitr::kable(tail(docs))
 | <a href=https://tibble.tidyverse.org/articles/types.html>types</a> | types | Column types | NA | vignette | NA | tibble |
 | <a href=https://tibble.tidyverse.org/reference/view.html>view</a> | view | View an object | NA | help | NA | tibble |
 | <a href=https://glue.tidyverse.org/articles/wrappers.html>wrappers</a> | wrappers | How to write a function that wraps glue | NA | vignette | NA | glue |
+
+## Code of Conduct
+
+Please note that the dverse project is released with a [Contributor Code
+of Conduct](https://maurolepore.github.io/dverse/CODE_OF_CONDUCT.html).
+By contributing to this project, you agree to abide by its terms.
