@@ -18,7 +18,6 @@ document_universe_impl <- function(x, url_template = NULL) {
       cli_abort("`url_template` must be of length 1 or 2, not {longer}.")
     }
 
-
     out <- mutate(
       out,
       topic = case_when(
