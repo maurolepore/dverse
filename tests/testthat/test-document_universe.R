@@ -62,6 +62,15 @@ test_that("takes a `url_template`", {
   expect_true(grepl("dverse", out$topic[[1]]))
 })
 
+test_that("takes separate templates for the manual and vignettes", {
+  template <- c(
+    manual = "https://example.org/{package}/reference/{topic}.html",
+    articles = "https://example.org/{package}/articles/{topic}.html"
+  )
+  out <- document_universe("datasets", url_template = template)
+  expect_match(out$topic[[1]], "example.org", fixed = TRUE)
+})
+
 test_that("with bad `url_template` errors gracefully", {
   skip_if_offline()
 

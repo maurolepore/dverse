@@ -3,6 +3,13 @@ test_that("with a bad url returns FALSE", {
   expect_false(is_online(url))
 })
 
+test_that("with a 200 response returns TRUE", {
+  local_mocked_bindings(
+    curl_fetch_memory = \(...) list(status_code = 200L)
+  )
+  expect_true(is_online("https://example.com"))
+})
+
 test_that("with a 404 url returns FALSE", {
   skip_if_offline()
   url <- "https://www.google.com/not/found"
