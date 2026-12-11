@@ -161,7 +161,7 @@ collapse_alias <- function(data, strip_s3class = FALSE) {
     data,
     alias = case_when(
       !strip_s3class ~ may_strip_s3class(.data$alias, .f = identity),
-      strip_s3class ~ may_strip_s3class(.data$alias, .f = s3_strip_class),
+      strip_s3class ~ may_strip_s3class(.data$alias, .f = s3_strip_class)
     ),
     .by = "topic"
   )
