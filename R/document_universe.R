@@ -170,5 +170,5 @@ collapse_alias <- function(data, strip_s3class = FALSE) {
 }
 
 may_strip_s3class <- function(x, .f = s3_strip_class) {
-  paste(unique(.f(x)), collapse = ", ")
+  paste0(unique(.f(x)), collapse = ", ")
 }
