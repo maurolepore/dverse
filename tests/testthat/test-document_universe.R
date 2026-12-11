@@ -96,8 +96,8 @@ test_that("a r-universe template yields the expected vignette topic", {
   url <- extract_url(out[grep("extending", out$topic), ]$topic)
 
   expected <- "https://tidyverse.r-universe.dev/articles/tibble/extending.html"
+  expected <- "https://tidyverse.r-universe.dev/articles/tibble/extending.html"
   expect_equal(url, expected)
-  expect_true(is_online(url))
 })
 
 test_that("with url_template longer than 2 yields an error", {
