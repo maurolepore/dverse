@@ -42,7 +42,7 @@ to_href <- function(url, template) {
 }
 
 vignettes_template <- function(template) {
-  gsub("/reference/", "/articles/", template)
+  gsub("/reference/", "/articles/", template, fixed = TRUE)
 }
 
 #' Create a data frame with documentation metadata of one or more packages

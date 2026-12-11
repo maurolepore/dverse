@@ -31,24 +31,25 @@ test_that("warns if a package isn't attached", {
 
 test_that("with no url creates no link", {
   out <- document_universe("datasets")$topic[[1]]
-  expect_false(grepl("href", out))
+  expect_false(grepl("href", out, fixed = TRUE))
 })
 
 test_that("with a url creates a link", {
   out <- document_universe("datasets", url = "https://blah")
   topic <- out[out$type == "help", "topic"]$topic
-  expect_true(all(grepl("href", topic)))
+  expect_true(all(grepl("href", topic, fixed = TRUE)))
 })
 
 test_that("strips the class of S3 methods", {
   out <- document_universe("base")
-  alias <- unique(out[grepl("all.equal", out$alias), "alias"])[[1]]
-  expect_false(grepl("numeric", alias))
+  alias <- out[grepl("all.equal", out$alias, fixed = TRUE), "alias"]
+  alias <- unique(alias)[[1]]
+  expect_false(grepl("numeric", alias, fixed = TRUE))
 })
 
 test_that("includes the package-level documentation", {
   out <- document_universe("dverse")
-  expect_true(any(grepl("dverse-package", unique(out$alias))))
+  expect_true(any(grepl("dverse-package", unique(out$alias), fixed = TRUE)))
 })
 
 test_that("includes exported but internal functions", {
@@ -59,7 +60,7 @@ test_that("includes exported but internal functions", {
 test_that("takes a `url_template`", {
   template <- "https://maurolepore.github.io/{package}/reference/{topic}.html"
   out <- document_universe("dverse", url_template = template)
-  expect_true(grepl("dverse", out$topic[[1]]))
+  expect_true(grepl("dverse", out$topic[[1]], fixed = TRUE))
 })
 
 test_that("takes separate templates for the manual and vignettes", {
@@ -103,7 +104,7 @@ test_that("a r-universe template yields the expected vignette topic", {
     articles = paste0(base, "/articles/{package}/{topic}.html")
   )
   out <- document_universe("tibble", url_template = template)
-  url <- extract_url(out[grep("extending", out$topic), ]$topic)
+  url <- extract_url(out[grep("extending", out$topic, fixed = TRUE), ]$topic)
 
   expected <- "https://tidyverse.r-universe.dev/articles/tibble/extending.html"
   expected <- "https://tidyverse.r-universe.dev/articles/tibble/extending.html"
