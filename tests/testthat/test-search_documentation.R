@@ -15,6 +15,6 @@ test_that("returns the expected data structure", {
   )
 
   expect_named(out, cols)
-  expect_true(length(unique(out$package)) > 1)
+  expect_gt(length(unique(out$package)), 1)
   expect_s3_class(out, "data.frame")
 })
