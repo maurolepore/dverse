@@ -1,4 +1,5 @@
 test_that("returns the expected data structure", {
+  out <- search_documentation()
   cols <- c(
     "package",
     "libpath",
@@ -12,7 +13,8 @@ test_that("returns the expected data structure", {
     "keyword",
     "concept"
   )
-  expect_named(out <- search_documentation(), cols)
+
+  expect_named(out, cols)
   expect_true(length(unique(out$package)) > 1)
   expect_s3_class(out, "data.frame")
 })
