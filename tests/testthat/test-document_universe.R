@@ -97,9 +97,10 @@ test_that("a r-universe template yields the expected vignette topic", {
   skip_if_offline()
   withr::local_package("tibble")
 
+  base <- "https://tidyverse.r-universe.dev"
   template <- c(
-    manual = "https://tidyverse.r-universe.dev/{package}/doc/manual.html#{topic}",
-    articles = "https://tidyverse.r-universe.dev/articles/{package}/{topic}.html"
+    manual = paste0(base, "/{package}/doc/manual.html#{topic}"),
+    articles = paste0(base, "/articles/{package}/{topic}.html")
   )
   out <- document_universe("tibble", url_template = template)
   url <- extract_url(out[grep("extending", out$topic), ]$topic)

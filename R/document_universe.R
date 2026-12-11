@@ -57,9 +57,9 @@ vignettes_template <- function(template) {
 #'   using the syntax of `glue::glue()` to indicate where to insert the values
 #'   from the columns `package` and `topic`.
 #'   The template may have lengh 1 or 2:
-#'   * If the template is a vector has length 1, the template should point to the
-#'   manual (a.k.a. "reference" or "index"), i.e. the online version of the help
-#'   files that you can otherwise access locally with `?`, e.g.:
+#'   * If the template is a vector has length 1, the template should point to
+#'   the manual (a.k.a. "reference" or "index"), i.e. the online version of
+#'   the help files that you can otherwise access locally with `?`, e.g.:
 #'   ```r
 #'   "https://{package}.tidyverse.org/reference/{topic}.html"
 #'   ```
@@ -69,8 +69,9 @@ vignettes_template <- function(template) {
 #'   "https://{package}.tidyverse.org/articles/{topic}.html"
 #'   ```
 #'   If this is invalid, then you'll need to provide a vector of length 2.
-#'   * If the template is a vector has length 2, the first element should point to the manual
-#'   (see above), and the second element should point to vignettes, e.g.:
+#'   * If the template is a vector has length 2, the first element should point
+#'   to the manual (see above), and the second element should point to
+#'   vignettes, e.g.:
 #'   ```r
 #'   c(
 #'    "https://{package}.tidyverse.org/reference/{topic}.html",

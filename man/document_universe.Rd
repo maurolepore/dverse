@@ -14,9 +14,9 @@ using the syntax of \code{glue::glue()} to indicate where to insert the values
 from the columns \code{package} and \code{topic}.
 The template may have lengh 1 or 2:
 \itemize{
-\item If the template is a vector has length 1, the template should point to the
-manual (a.k.a. "reference" or "index"), i.e. the online version of the help
-files that you can otherwise access locally with \verb{?}, e.g.:
+\item If the template is a vector has length 1, the template should point to
+the manual (a.k.a. "reference" or "index"), i.e. the online version of
+the help files that you can otherwise access locally with \verb{?}, e.g.:
 }
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{"https://\{package\}.tidyverse.org/reference/\{topic\}.html"
@@ -30,8 +30,9 @@ replacing \verb{/reference/} with \verb{/articles/}, e.g.:
 
 If this is invalid, then you'll need to provide a vector of length 2.
 \itemize{
-\item If the template is a vector has length 2, the first element should point to the manual
-(see above), and the second element should point to vignettes, e.g.:
+\item If the template is a vector has length 2, the first element should point
+to the manual (see above), and the second element should point to
+vignettes, e.g.:
 }
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{c(
